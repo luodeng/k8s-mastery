@@ -21,8 +21,8 @@ spec:
         app: sa-web-app
     spec:
       containers:
-      - image: rinormaloku/sentiment-analysis-web-app
-        imagePullPolicy: Always
+      - image: luodeng/sentiment-analysis-web-app
+        imagePullPolicy: Never
         name: sa-web-app
         env:
           - name: SA_LOGIC_API_URL

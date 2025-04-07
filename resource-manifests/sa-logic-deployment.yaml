@@ -21,8 +21,8 @@ spec:
         app: sa-logic
     spec:
       containers:
-        - image: rinormaloku/sentiment-analysis-logic
-          imagePullPolicy: Always
+        - image: luodeng/sentiment-analysis-logic
+          imagePullPolicy: Never
           name: sa-logic
           ports:
             - containerPort: 5000

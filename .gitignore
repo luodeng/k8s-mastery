@@ -13,3 +13,4 @@ target/
 # IDE ignored files
 .idea/
 *.iml
+sa-logic/nltk_data
