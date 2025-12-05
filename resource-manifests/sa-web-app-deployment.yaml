@@ -1,9 +1,12 @@
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sa-web-app
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: sa-web-app
   minReadySeconds: 15
   strategy:
     type: RollingUpdate
@@ -16,8 +19,8 @@ spec:
         app: sa-web-app
     spec:
       containers:
-      - image: rinormaloku/sentiment-analysis-web-app:ingress
-        imagePullPolicy: Always
+      - image: luodeng/sentiment-analysis-web-app:ingress
+        imagePullPolicy: IfNotPresent
         name: sa-web-app
         env:
           - name: SA_LOGIC_API_URL

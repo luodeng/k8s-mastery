@@ -1,9 +1,12 @@
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: sa-frontend
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: sa-frontend
   minReadySeconds: 15
   strategy:
     type: RollingUpdate
@@ -16,8 +19,8 @@ spec:
         app: sa-frontend
     spec:
       containers:
-      - image: rinormaloku/sentiment-analysis-frontend:ingress
-        imagePullPolicy: Always
+      - image: luodeng/sentiment-analysis-frontend:ingress
+        imagePullPolicy: IfNotPresent
         name: sa-frontend
         ports:
           - containerPort: 80
